@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lab 8 – Secure Registration Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <h1>Lab 8: Input Validation & XSS Prevention</h1>
+    <p class="subtitle">
+      Simple registration form with client-side validation and basic XSS hardening.
+    </p>
+  </header>
+
+  <main>
+    <!-- SECURE REGISTRATION FORM -->
+    <section class="card">
+      <h2>Create an Account</h2>
+      <p class="hint">
+        All fields are required. Special characters like <code>&lt;</code> and
+        <code>&gt;</code> are not allowed in names for security reasons.
+      </p>
+
+      <form id="secureForm" novalidate>
+        <div class="form-row">
+          <label for="firstName">First name</label>
+          <input type="text" id="firstName" name="firstName" maxlength="40" />
+          <span class="error" id="firstNameError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="lastName">Last name</label>
+          <input type="text" id="lastName" name="lastName" maxlength="40" />
+          <span class="error" id="lastNameError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" maxlength="80" />
+          <span class="error" id="emailError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" minlength="8" />
+          <span class="error" id="passwordError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="confirmPassword">Confirm password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" minlength="8" />
+          <span class="error" id="confirmPasswordError"></span>
+        </div>
+
+        <div class="form-row">
+          <button type="submit" class="btn-primary">Register</button>
+          <button type="reset" class="btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SAFE OUTPUT AREA – USES textContent (NO innerHTML) -->
+    <section class="card">
+      <h2>Safe Preview (XSS-Protected)</h2>
+      <p class="hint">
+        If the form is valid, a safe summary of your data appears below. Any
+        potentially dangerous characters are removed/encoded so scripts cannot run.
+      </p>
+      <pre id="safeSummary" class="summary-box">
+Fill out the form and click "Register" to see a safe preview here.
+      </pre>
+    </section>
+
+    <!-- SIMPLE EXPLANATION SECTION (OPTIONAL TEXT YOU CAN EDIT) -->
+    <section class="card">
+      <h2>Why This Form Is More Secure</h2>
+      <ul>
+        <li>Client-side validation checks empty fields, email format, and password match.</li>
+        <li>Names are restricted to letters, spaces, hyphens, and apostrophes to reduce XSS risk.</li>
+        <li>User input is sanitized before display, and output uses <code>textContent</code> instead of <code>innerHTML</code>.</li>
+        <li>Passwords are never displayed back on the page.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>ITC 505 – Lab 8 · Last updated: <span id="lastUpdated"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
